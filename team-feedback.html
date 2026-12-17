@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Anonymous Team Contribution Feedback | Sandbox</title>
+  <style>
+    :root{
+      --ink:#151515;--paper:#f2eee1;--pink:#e85d75;--orange:#ef8a3d;
+      --yellow:#e8b84f;--green:#9fbd3b;--blue:#4aa6b5;--purple:#8b4b8f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:var(--paper);color:var(--ink);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:54px 0 70px}
+    .eyebrow{margin:0 0 12px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+    h1{margin:0;font-size:clamp(2.4rem,7vw,5.1rem);line-height:.92;letter-spacing:-.06em}
+    .rainbow span:nth-child(1){color:var(--pink)} .rainbow span:nth-child(2){color:var(--orange)}
+    .rainbow span:nth-child(3){color:var(--yellow)} .rainbow span:nth-child(4){color:var(--green)}
+    .rainbow span:nth-child(5){color:var(--blue)} .rainbow span:nth-child(6){color:var(--purple)}
+    .intro{margin:24px 0 32px;max-width:760px;font-size:1.04rem;line-height:1.55}
+    .privacy{
+      margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.52);
+      border:1px solid rgba(21,21,21,.12);font-size:.94rem;line-height:1.45
+    }
+    form{display:grid;gap:14px}
+    .member{
+      display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);
+      gap:14px;align-items:stretch;padding:16px;border:2px solid rgba(21,21,21,.12);
+      border-radius:20px;background:rgba(255,255,255,.34);box-shadow:0 10px 24px rgba(50,38,20,.06)
+    }
+    .member:nth-of-type(1){border-top-color:var(--pink)}
+    .member:nth-of-type(2){border-top-color:var(--orange)}
+    .member:nth-of-type(3){border-top-color:var(--yellow)}
+    .member:nth-of-type(4){border-top-color:var(--green)}
+    .member:nth-of-type(5){border-top-color:var(--blue)}
+    .member:nth-of-type(6){border-top-color:var(--purple)}
+    .name-wrap label,.choice-title{display:block;margin:0 0 8px;font-size:.76rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+    input[type="text"]{
+      width:100%;min-height:54px;border:2px solid rgba(21,21,21,.17);border-radius:14px;
+      background:#fff;padding:0 14px;font:inherit;color:var(--ink);outline:none
+    }
+    input[type="text"]:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(21,21,21,.07)}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .choice{position:relative}
+    .choice input{position:absolute;opacity:0;pointer-events:none}
+    .choice label{
+      min-height:54px;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;
+      padding:10px 12px;border:2px solid rgba(21,21,21,.15);border-radius:14px;background:#fff;
+      font-weight:800;cursor:pointer;transition:transform .15s ease,border-color .15s ease,background .15s ease
+    }
+    .choice input:focus-visible+label{outline:3px solid rgba(21,21,21,.24);outline-offset:2px}
+    .choice input:checked+label{border-color:var(--ink);box-shadow:0 4px 0 rgba(21,21,21,.1);transform:translateY(-1px)}
+    .choice.good input:checked+label{background:#dce9b4}
+    .choice.review input:checked+label{background:#efc0c3}
+    .help{margin-top:5px;font-size:.82rem;line-height:1.35;opacity:.66}
+    .error{display:none;margin:0;color:#9e253b;font-weight:800;font-size:.88rem}
+    .error.visible{display:block}
+    .submit-wrap{display:flex;justify-content:center;margin-top:12px}
+    button{
+      min-height:58px;border:0;border-radius:16px;padding:0 28px;background:var(--ink);color:#fff;
+      font:inherit;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.14)
+    }
+    button:hover{transform:translateY(-2px)}
+    .bot-field{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+    @media(max-width:680px){
+      main{padding-top:34px}
+      .member{grid-template-columns:1fr;padding:14px}
+      .choices{grid-template-columns:1fr}
+      .intro{font-size:.98rem}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Sandbox for Creative Entrepreneurs</p>
+    <h1>Anonymous team<br><span class="rainbow"><span>c</span><span>o</span><span>n</span><span>t</span><span>r</span><span>i</span>bution feedback</span></h1>
+    <div class="intro">
+      <p>For each member of your team, enter their name and choose the option that best reflects their contribution to preparing and running your team's session. <strong>Do not include yourself.</strong> Leave unused rows blank.</p>
+      <div class="privacy"><strong>Anonymous:</strong> this form does not ask for your name or email address, and no sign-in is required. Please submit one response.</div>
+    </div>
+
+    <form name="team-contribution-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/team-feedback-thanks.html" id="feedback-form">
+      <input type="hidden" name="form-name" value="team-contribution-feedback" />
+      <p class="bot-field"><label>Do not fill this out: <input name="bot-field" /></label></p>
+
+      <section class="member" data-member="1">
+        <div class="name-wrap">
+          <label for="member1_name">Team member 1</label>
+          <input id="member1_name" name="member1_name" type="text" autocomplete="off" placeholder="Name" />
+          <p class="help">Leave blank if your team had fewer members.</p>
+        </div>
+        <div>
+          <span class="choice-title">Contribution</span>
+          <div class="choices">
+            <div class="choice good">
+              <input id="member1_met" type="radio" name="member1_assessment" value="Met their responsibility" />
+              <label for="member1_met">Met their responsibility</label>
+            </div>
+            <div class="choice review">
+              <input id="member1_review" type="radio" name="member1_assessment" value="Needs review" />
+              <label for="member1_review">Needs review</label>
+            </div>
+          </div>
+        </div>
+        <p class="error" id="member1_error">Please enter both the teammate's name and your assessment, or leave this row completely blank.</p>
+      </section>
+<section class="member" data-member="2">
+        <div class="name-wrap">
+          <label for="member2_name">Team member 2</label>
+          <input id="member2_name" name="member2_name" type="text" autocomplete="off" placeholder="Name" />
+          <p class="help">Leave blank if your team had fewer members.</p>
+        </div>
+        <div>
+          <span class="choice-title">Contribution</span>
+          <div class="choices">
+            <div class="choice good">
+              <input id="member2_met" type="radio" name="member2_assessment" value="Met their responsibility" />
+              <label for="member2_met">Met their responsibility</label>
+            </div>
+            <div class="choice review">
+              <input id="member2_review" type="radio" name="member2_assessment" value="Needs review" />
+              <label for="member2_review">Needs review</label>
+            </div>
+          </div>
+        </div>
+        <p class="error" id="member2_error">Please enter both the teammate's name and your assessment, or leave this row completely blank.</p>
+      </section>
+<section class="member" data-member="3">
+        <div class="name-wrap">
+          <label for="member3_name">Team member 3</label>
+          <input id="member3_name" name="member3_name" type="text" autocomplete="off" placeholder="Name" />
+          <p class="help">Leave blank if your team had fewer members.</p>
+        </div>
+        <div>
+          <span class="choice-title">Contribution</span>
+          <div class="choices">
+            <div class="choice good">
+              <input id="member3_met" type="radio" name="member3_assessment" value="Met their responsibility" />
+              <label for="member3_met">Met their responsibility</label>
+            </div>
+            <div class="choice review">
+              <input id="member3_review" type="radio" name="member3_assessment" value="Needs review" />
+              <label for="member3_review">Needs review</label>
+            </div>
+          </div>
+        </div>
+        <p class="error" id="member3_error">Please enter both the teammate's name and your assessment, or leave this row completely blank.</p>
+      </section>
+<section class="member" data-member="4">
+        <div class="name-wrap">
+          <label for="member4_name">Team member 4</label>
+          <input id="member4_name" name="member4_name" type="text" autocomplete="off" placeholder="Name" />
+          <p class="help">Leave blank if your team had fewer members.</p>
+        </div>
+        <div>
+          <span class="choice-title">Contribution</span>
+          <div class="choices">
+            <div class="choice good">
+              <input id="member4_met" type="radio" name="member4_assessment" value="Met their responsibility" />
+              <label for="member4_met">Met their responsibility</label>
+            </div>
+            <div class="choice review">
+              <input id="member4_review" type="radio" name="member4_assessment" value="Needs review" />
+              <label for="member4_review">Needs review</label>
+            </div>
+          </div>
+        </div>
+        <p class="error" id="member4_error">Please enter both the teammate's name and your assessment, or leave this row completely blank.</p>
+      </section>
+<section class="member" data-member="5">
+        <div class="name-wrap">
+          <label for="member5_name">Team member 5</label>
+          <input id="member5_name" name="member5_name" type="text" autocomplete="off" placeholder="Name" />
+          <p class="help">Leave blank if your team had fewer members.</p>
+        </div>
+        <div>
+          <span class="choice-title">Contribution</span>
+          <div class="choices">
+            <div class="choice good">
+              <input id="member5_met" type="radio" name="member5_assessment" value="Met their responsibility" />
+              <label for="member5_met">Met their responsibility</label>
+            </div>
+            <div class="choice review">
+              <input id="member5_review" type="radio" name="member5_assessment" value="Needs review" />
+              <label for="member5_review">Needs review</label>
+            </div>
+          </div>
+        </div>
+        <p class="error" id="member5_error">Please enter both the teammate's name and your assessment, or leave this row completely blank.</p>
+      </section>
+<section class="member" data-member="6">
+        <div class="name-wrap">
+          <label for="member6_name">Team member 6</label>
+          <input id="member6_name" name="member6_name" type="text" autocomplete="off" placeholder="Name" />
+          <p class="help">Leave blank if your team had fewer members.</p>
+        </div>
+        <div>
+          <span class="choice-title">Contribution</span>
+          <div class="choices">
+            <div class="choice good">
+              <input id="member6_met" type="radio" name="member6_assessment" value="Met their responsibility" />
+              <label for="member6_met">Met their responsibility</label>
+            </div>
+            <div class="choice review">
+              <input id="member6_review" type="radio" name="member6_assessment" value="Needs review" />
+              <label for="member6_review">Needs review</label>
+            </div>
+          </div>
+        </div>
+        <p class="error" id="member6_error">Please enter both the teammate's name and your assessment, or leave this row completely blank.</p>
+      </section>
+
+      <p class="error" id="form-error">Please evaluate at least one teammate before submitting.</p>
+      <div class="submit-wrap"><button type="submit">Submit anonymous feedback</button></div>
+    </form>
+  </main>
+
+  <script>
+    (() => {
+      const form = document.getElementById('feedback-form');
+      form.addEventListener('submit', (event) => {
+        let any = false;
+        let valid = true;
+        for (let i = 1; i <= 6; i++) {
+          const row = form.querySelector('[data-member="' + i + '"]');
+          const name = form.elements['member' + i + '_name'].value.trim();
+          const assessment = form.querySelector('input[name="member' + i + '_assessment"]:checked');
+          const error = document.getElementById('member' + i + '_error');
+          const rowUsed = Boolean(name || assessment);
+          if (rowUsed) any = true;
+          if ((name && !assessment) || (!name && assessment)) {
+            valid = false;
+            error.classList.add('visible');
+          } else {
+            error.classList.remove('visible');
+          }
+        }
+        const formError = document.getElementById('form-error');
+        if (!any) {
+          valid = false;
+          formError.classList.add('visible');
+        } else {
+          formError.classList.remove('visible');
+        }
+        if (!valid) {
+          event.preventDefault();
+          const first = form.querySelector('.error.visible');
+          if (first) first.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
